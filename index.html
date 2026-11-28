@@ -64,7 +64,7 @@
     }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status { margin-top: 14px; font-size: 14px; font-weight: 600; min-height: 20px; }
+    .status { margin-top: 14px; font-size: 14px; font-weight: 600; min-height: 20px; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -118,7 +118,7 @@
     document.getElementById("subtitle").textContent = t.subtitle;
     document.getElementById("msg").placeholder = t.placeholder;
     document.getElementById("btn").textContent = t.btn;
-        async function sendMsg() {
+    async function sendMsg() {
       const textarea = document.getElementById("msg");
       const btn = document.getElementById("btn");
       const status = document.getElementById("status");
@@ -144,7 +144,8 @@
           textarea.value = "";
           status.textContent = t.sent;
         } else {
-          status.textContent = t.error;
+          const errData = await res.json().catch(() => ({}));
+          status.textContent = errData.error ? ${errData.error} (код ${res.status}) : ${t.error} (код ${res.status});
         }
       } catch (e) {
         status.textContent = t.error;
