@@ -20,32 +20,32 @@ button:disabled{opacity:.6}
 <body>
 <div class="card">
 <div class="ico">🤫</div>
-<h1 id="t1"></h1>
-<p id="t2"></p>
-<textarea id="m" maxlength="1000"></textarea>
-<button id="b" type="button"></button>
+<h1 id="t1">Send me an anonymous message!</h1>
+<p id="t2">I will never know who sent this</p>
+<textarea id="m" maxlength="1000" placeholder="Write something secret..."></textarea>
+<button id="b" type="button">Send anonymously</button>
 <div id="st"></div>
 </div>
 <script>
 const L={
-ru:["Напиши мне анонимно!","Я никогда не узнаю, кто это отправил","Напиши что-нибудь секретное...","Отправить анонимно","Отправка...","Сообщение улетело! 🚀","Сначала напиши текст!","Ошибка отправки"],
-uz:["Menga anonim xabar yoz!","Buni kim yuborganini bilmayman","Biror sirli narsa yozing...","Anonim yuborish","Yuborilmoqda...","Xabar yuborildi! 🚀","Avval xabar yozing!","Xatolik yuz berdi"],
-en:["Send me an anonymous message!","I will never know who sent this","Write something secret...","Send anonymously","Sending...","Message sent! 🚀","Write something first!","Failed to send"]
+ru:{a:"Напиши мне анонимно!",b:"Я никогда не узнаю, кто это отправил",c:"Напиши что-нибудь секретное...",d:"Отправить анонимно",e:"Отправка...",f:"Сообщение улетело! 🚀",g:"Сначала напиши текст!",h:"Ошибка отправки"},
+uz:{a:"Menga anonim xabar yoz!",b:"Buni kim yuborganini bilmayman",c:"Biror sirli narsa yozing...",d:"Anonim yuborish",e:"Yuborilmoqda...",f:"Xabar yuborildi! 🚀",g:"Avval xabar yozing!",h:"Xatolik yuz berdi"},
+en:{a:"Send me an anonymous message!",b:"I will never know who sent this",c:"Write something secret...",d:"Send anonymously",e:"Sending...",f:"Message sent! 🚀",g:"Write something first!",h:"Failed to send"}
 };
 const c=(navigator.language||"en").slice(0,2).toLowerCase();
 const t=L[c]||L.en;
 const t1=document.getElementById("t1"),t2=document.getElementById("t2"),m=document.getElementById("m"),b=document.getElementById("b"),st=document.getElementById("st");
-t1.textContent=t[0];t2.textContent=t[1];m.placeholder=t[2];b.textContent=t[3];
+t1.textContent=t.a;t2.textContent=t.b;m.placeholder=t.c;b.textContent=t.d;
 b.onclick=async()=>{
 const text=m.value.trim();
-if(!text){st.textContent=t[6];return;}
-b.disabled=true;b.textContent=t[4];st.textContent="";
+if(!text){st.textContent=t.g;return;}
+b.disabled=true;b.textContent=t.e;st.textContent="";
 try{
 const r=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
 const d=await r.json().catch(()=>({}));
-if(r.ok){m.value="";st.textContent=t[5];}else{st.textContent=d.error||${t[7]} (${r.status});}
-}catch(e){st.textContent=t[7];}
-b.disabled=false;b.textContent=t[3];
+if(r.ok){m.value="";st.textContent=t.f;}else{st.textContent=d.error||t.h+" ("+r.status+")";}
+}catch(e){st.textContent=t.h;}
+b.disabled=false;b.textContent=t.d;
 };
 </script>
 </body>
