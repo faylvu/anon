@@ -1,4 +1,4 @@
-export default async function handler(req, res) {
+module.exports = async (req, res) => {
   const { text } = req.body || {};
   const token = (process.env.BOT_TOKEN || "").trim();
   const chatId = (process.env.CHAT_ID || "").trim();
@@ -22,4 +22,4 @@ export default async function handler(req, res) {
   }
 
   return res.status(200).json({ ok: true });
-}
+};
