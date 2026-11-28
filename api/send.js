@@ -1,40 +1,29 @@
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-
-  const { text } = req.body || {};
-  if (!text  typeof text !== "string"  !text.trim()) {
-    return res.status(400).json({ error: "Empty message" });
+  const text = (req.body && req.body.text) || req.query.text;
+  if (!text) {
+    return res.status(400).json({ error: "Нет текста сообщения" });
   }
 
   const token = (process.env.BOT_TOKEN || "").trim();
   const chatId = (process.env.CHAT_ID || "").trim();
 
   if (!token || !chatId) {
-    return res.status(500).json({ error: "Не найдены BOT_TOKEN или CHAT_ID в Vercel" });
+    return res.status(500).json({ error: "В Vercel не найдены BOT_TOKEN или CHAT_ID" });
   }
 
-  const message = 💌 Новое анонимное сообщение:\n\n${text.trim()};
+  const tgRes = await fetch(https://telegram.org{token}/sendMessage, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: 💌 Новое анонимное сообщение:\n\n${text}
+    })
+  });
 
-  try {
-    const tgRes = await fetch(https://telegram.org{token}/sendMessage, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: message
-      })
-    });
-
-    const data = await tgRes.json();
-
-    if (!tgRes.ok) {
-      return res.status(500).json({ error: Ошибка Telegram: ${data.description} });
-    }
-
-    return res.status(200).json({ ok: true });
-  } catch (err) {
-    return res.status(500).json({ error: Сбой сети: ${err.message} });
+  const data = await tgRes.json();
+  if (!tgRes.ok) {
+    return res.status(500).json({ error: data.description });
   }
+
+  return res.status(200).json({ ok: true });
 }
