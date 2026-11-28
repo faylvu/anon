@@ -1,0 +1,38 @@
+async function sendMsg() {
+      const textarea = document.getElementById("msg");
+      const btn = document.getElementById("btn");
+      const status = document.getElementById("status");
+      const text = textarea.value.trim();
+
+      if (!text) {
+        status.textContent = t.empty;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t.sending;
+      status.textContent = "";
+
+      try {
+        const res = await fetch("/api/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+
+        if (res.ok) {
+          textarea.value = "";
+          status.textContent = t.sent;
+        } else {
+          status.textContent = t.error;
+        }
+      } catch (e) {
+        status.textContent = t.error;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t.btn;
+      }
+    }
+  </script>
+</body>
+</html>
