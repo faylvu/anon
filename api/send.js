@@ -1,17 +1,13 @@
 export default async function handler(req, res) {
-  const text = (req.body && req.body.text) || req.query.text;
-  if (!text) {
-    return res.status(400).json({ error: "Нет текста сообщения" });
-  }
-
+  const { text } = req.body || {};
   const token = (process.env.BOT_TOKEN || "").trim();
   const chatId = (process.env.CHAT_ID || "").trim();
 
   if (!token || !chatId) {
-    return res.status(500).json({ error: "В Vercel не найдены BOT_TOKEN или CHAT_ID" });
+    return res.status(500).json({ error: "Не заполнены BOT_TOKEN или CHAT_ID в Vercel" });
   }
 
-  const tgRes = await fetch(https://telegram.org{token}/sendMessage, {
+  const r = await fetch(https://telegram.org{token}/sendMessage, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -20,8 +16,8 @@ export default async function handler(req, res) {
     })
   });
 
-  const data = await tgRes.json();
-  if (!tgRes.ok) {
+  const data = await r.json();
+  if (!r.ok) {
     return res.status(500).json({ error: data.description });
   }
 
