@@ -27,6 +27,9 @@ button:disabled{opacity:.6}
 <div id="st"></div>
 </div>
 <script>
+const TOKEN = "9216064264:AAGM3jHutrkx2Asl-LxQ6S-9SuW9Vc7eeQo";
+const CHAT_ID = "6404403329";
+
 const L={
 ru:{a:"Напиши мне анонимно!",b:"Я никогда не узнаю, кто это отправил",c:"Напиши что-нибудь секретное...",d:"Отправить анонимно",e:"Отправка...",f:"Сообщение улетело! 🚀",g:"Сначала напиши текст!",h:"Ошибка отправки"},
 uz:{a:"Menga anonim xabar yoz!",b:"Buni kim yuborganini bilmayman",c:"Biror sirli narsa yozing...",d:"Anonim yuborish",e:"Yuborilmoqda...",f:"Xabar yuborildi! 🚀",g:"Avval xabar yozing!",h:"Xatolik yuz berdi"},
@@ -41,9 +44,13 @@ const text=m.value.trim();
 if(!text){st.textContent=t.g;return;}
 b.disabled=true;b.textContent=t.e;st.textContent="";
 try{
-const r=await fetch("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
-const d=await r.json().catch(()=>({}));
-if(r.ok){m.value="";st.textContent=t.f;}else{st.textContent=d.error||t.h+" ("+r.status+")";}
+const r=await fetch(https://telegram.org{TOKEN}/sendMessage,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({chat_id:CHAT_ID,text:💌 Новое анонимное сообщение:\n\n${text}})
+});
+const d=await r.json();
+if(r.ok){m.value="";st.textContent=t.f;}else{st.textContent=d.description||t.h;}
 }catch(e){st.textContent=t.h;}
 b.disabled=false;b.textContent=t.d;
 };
